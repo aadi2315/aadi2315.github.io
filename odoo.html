@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odoo Experience 2026 · Gandhinagar — Aadish Patel</title>
+  <meta name="description" content="My day at the Odoo Experience 2026 Workshop in Gandhinagar." />
+
+  <script>
+    (function () {
+      var navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      var isReload = navEntries && navEntries[0]
+        ? navEntries[0].type === "reload"
+        : (performance.navigation && performance.navigation.type === 1);
+      if (isReload) {
+        window.location.replace("index.html");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=La+Belle+Aurore&family=Onest:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --background: #08080a;
+      --foreground: #f3f1ea;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --muted: #a8a69e;
+      --muted-strong: #c9c7bf;
+      --line: rgba(243, 241, 234, 0.1);
+      --line-strong: rgba(243, 241, 234, 0.22);
+      --accent: #ff3b1d;
+      --accent-2: #ff6a3d;
+      --gutter: clamp(16px, 3vw, 2.5rem);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-display: "Anton", sans-serif;
+      --font-sans: "Onest", sans-serif;
+      --font-script: "La Belle Aurore", cursive;
+
+      /* Pixel lens cursor tuning (matches index.html & devfest.html) */
+      --lens-size: 52px;
+      --lens-hover-size: 78px;
+      --lens-ring-color: #ff3b1f;
+      --lens-ring-width: 2px;
+      --lens-pixel-size: 6px;
+      --lens-brightness: 2.0;
+      --lens-contrast: 30;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100svh;
+      background: var(--background);
+      color: var(--foreground);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--background);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a, button {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Top back navigation bar */
+    .df-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem var(--gutter);
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .df-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 59, 29, 0.48);
+      background: rgba(16, 16, 20, 0.78);
+      color: var(--foreground);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background 240ms ease, color 240ms ease, transform 240ms var(--ease-out-expo);
+    }
+
+    .df-back-btn:hover {
+      background: var(--accent);
+      color: var(--background);
+      transform: translateX(-3px);
+    }
+
+    .df-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .df-brand-badge {
+      display: grid;
+      place-items: center;
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line-strong);
+      color: var(--foreground);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Page header */
+    .df-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(3.5rem, 8vw, 6rem) var(--gutter) clamp(5rem, 10vw, 8rem);
+    }
+
+    .df-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .df-eyebrow-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .df-title {
+      margin-top: 1.2rem;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--foreground);
+    }
+
+    .df-subtitle {
+      margin-top: 1.15rem;
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--muted-strong);
+      max-width: 56ch;
+    }
+
+    /* Zigzag Polaroid Trail */
+    .odoo-trail {
+      margin-top: clamp(3rem, 6vw, 5rem);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 1120px;
+      margin-inline: auto;
+      perspective: 1100px;
+    }
+
+    .odoo-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .odoo-node {
+      position: relative;
+      width: min(100%, 340px);
+    }
+
+    .odoo-node--wide {
+      width: min(100%, 500px);
+    }
+
+    .journey-reveal {
+      opacity: 0;
+      transform: translate3d(0, 36px, 0);
+      transition:
+        opacity 680ms var(--ease-out-expo) var(--journey-delay, 0ms),
+        transform 680ms var(--ease-out-expo) var(--journey-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .journey-reveal.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .odoo-trail:hover .journey-reveal.in-view {
+        opacity: 0.52;
+        transition: opacity 320ms ease;
+      }
+      .odoo-trail:hover .journey-reveal.in-view:hover,
+      .odoo-trail:hover .journey-reveal.in-view:focus-within {
+        opacity: 1;
+      }
+    }
+
+    /* Off-white Polaroid Frame */
+    .polaroid-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 1rem 1rem 4rem 1rem;
+      background: #f2efe8;
+      color: #161513;
+      border-radius: 3px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.52),
+        0 4px 12px rgba(0, 0, 0, 0.34);
+      transform:
+        rotate(var(--card-tilt, 0deg))
+        translate3d(0, 0, 0)
+        scale(1);
+      transform-style: preserve-3d;
+      transition:
+        transform 460ms var(--ease-out-expo),
+        opacity 320ms ease;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .polaroid-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(255, 59, 29, 0.16) 0%,
+        rgba(255, 59, 29, 0.06) 55%,
+        transparent 80%
+      );
+      transition: opacity 380ms ease;
+      z-index: 2;
+    }
+
+    .polaroid-card::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 3;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.52) 48%,
+        rgba(255, 59, 29, 0.12) 56%,
+        transparent 68%
+      );
+      transform: translate3d(-110%, 0, 0);
+      transition: transform 780ms var(--ease-out-expo), opacity 280ms ease;
+    }
+
+    .polaroid-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .polaroid-card:hover,
+      .polaroid-card:focus-visible {
+        z-index: 10;
+        transform:
+          perspective(900px)
+          rotate(0deg)
+          translate3d(0, -10px, 0)
+          rotateX(var(--rx, 0deg))
+          rotateY(var(--ry, 0deg))
+          scale(1.05);
+        box-shadow:
+          0 28px 56px rgba(0, 0, 0, 0.62),
+          0 0 38px rgba(255, 59, 29, 0.36);
+      }
+
+      .polaroid-card:hover::before,
+      .polaroid-card:focus-visible::before {
+        opacity: 1;
+      }
+
+      .polaroid-card:hover::after,
+      .polaroid-card:focus-visible::after {
+        opacity: 1;
+        transform: translate3d(110%, 0, 0);
+      }
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #141418;
+      border-radius: 1px;
+    }
+
+    /* Uncropped natural image flow for both portrait and landscape photos */
+    .polaroid-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      filter: grayscale(1) contrast(1.04);
+      transition: filter 650ms var(--ease-out-expo), transform 650ms var(--ease-out-expo);
+      will-change: filter, transform;
+    }
+
+    .polaroid-photo--color {
+      filter: grayscale(0) !important;
+    }
+
+    .polaroid-card.is-centered .polaroid-photo,
+    .polaroid-card:hover .polaroid-photo,
+    .polaroid-card:focus-visible .polaroid-photo {
+      filter: grayscale(0) contrast(1.02);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .polaroid-photo {
+        filter: grayscale(0) !important;
+      }
+    }
+
+    .polaroid-caption {
+      position: relative;
+      z-index: 4;
+      margin-top: 1.1rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .polaroid-caption-text {
+      font-family: var(--font-script);
+      font-size: clamp(1.35rem, 1.75vw, 1.7rem);
+      line-height: 1.25;
+      color: #1c1b18;
+    }
+
+    .polaroid-caption-index {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #7c786f;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Floating HD Odoo ID sticker beside the banner frame, with glossy shine sweep */
+    .odoo-sticker-wrap {
+      position: relative;
+      display: block;
+      width: 190px;
+      aspect-ratio: 1512 / 2688;
+      margin: -1.5rem auto 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 14;
+      animation: stickerFloat 3s ease-in-out infinite;
+      will-change: transform;
+      filter:
+        drop-shadow(0 22px 30px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .odoo-sticker {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: auto;
+    }
+
+    .odoo-sticker-shine {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      -webkit-mask-image: url("assets/journey/odoo_id.png");
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-image: url("assets/journey/odoo_id.png");
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+    }
+
+    .odoo-sticker-shine::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -130%;
+      width: 68%;
+      height: 140%;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.18) 32%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0.2) 68%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-18deg);
+      animation: stickerShine 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform;
+    }
+
+    @keyframes stickerShine {
+      0% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+      10% { opacity: 1; }
+      42% { transform: translateX(360%) skewX(-18deg); opacity: 1; }
+      50%, 100% { transform: translateX(360%) skewX(-18deg); opacity: 0; }
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: rotate(7deg) translateY(0px); }
+      50% { transform: rotate(7deg) translateY(-10px); }
+    }
+
+    @media (min-width: 900px) {
+      .odoo-trail {
+        gap: 0;
+      }
+      .odoo-row--left {
+        justify-content: flex-start;
+        padding-left: clamp(0rem, 4vw, 4rem);
+      }
+      .odoo-row--right {
+        justify-content: flex-end;
+        padding-right: clamp(0rem, 4vw, 4rem);
+      }
+      .odoo-sticker-wrap {
+        position: absolute;
+        width: 225px;
+        margin: 0;
+        left: auto;
+        right: -195px;
+        bottom: -48px;
+        top: auto;
+      }
+    }
+
+    /* Inline SVG dashed curved connectors with loops & solid arrowheads */
+    .odoo-connector {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .odoo-arrow-desktop {
+      display: none;
+      width: min(74%, 640px);
+      height: 150px;
+      overflow: visible;
+    }
+
+    .odoo-arrow-mobile {
+      display: block;
+      width: 92px;
+      height: 92px;
+      overflow: visible;
+    }
+
+    @media (min-width: 900px) {
+      .odoo-arrow-desktop { display: block; }
+      .odoo-arrow-mobile { display: none; }
+    }
+
+    .odoo-arrow-mask-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      transition: stroke-dashoffset 1150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .odoo-connector.is-drawn .odoo-arrow-mask-path {
+      stroke-dashoffset: 0;
+    }
+
+    .odoo-arrow-head {
+      fill: #f3f1ea;
+      opacity: 0;
+      transition: opacity 260ms ease 880ms;
+    }
+
+    .odoo-connector.is-drawn .odoo-arrow-head {
+      opacity: 1;
+    }
+
+    /* Footer return link */
+    .df-footer {
+      margin-top: 5.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Lightbox modal (with thin dark-red scrollbar) */
+    .journey-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: rgba(6, 6, 8, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+
+    .journey-lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .journey-lightbox-dialog {
+      position: relative;
+      width: min(820px, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      background: #101014;
+      border: 1px solid rgba(255, 59, 29, 0.42);
+      border-radius: 8px;
+      padding: clamp(1rem, 2.2vw, 1.75rem);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.78),
+        0 0 42px rgba(255, 59, 29, 0.16);
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) #141418;
+      transform: translate3d(0, 14px, 0) scale(0.96);
+      opacity: 0;
+      transition:
+        transform 350ms var(--ease-out-expo),
+        opacity 320ms ease;
+    }
+
+    .journey-lightbox-dialog::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .journey-lightbox-dialog::-webkit-scrollbar-track {
+      background: #141418;
+      border-radius: 9999px;
+    }
+
+    .journey-lightbox-dialog::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 9999px;
+    }
+
+    .journey-lightbox-dialog::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-2);
+    }
+
+    .journey-lightbox.is-open .journey-lightbox-dialog {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .journey-lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 59, 29, 0.45);
+      background: rgba(16, 16, 20, 0.9);
+      color: var(--foreground);
+      font-size: 1.25rem;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .journey-lightbox-close:hover {
+      background: var(--accent);
+      color: var(--background);
+    }
+
+    .journey-lightbox-frame {
+      background: #f2efe8;
+      padding: 0.7rem 0.7rem 1.25rem 0.7rem;
+      border-radius: 3px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .journey-lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      background: #f2efe8;
+    }
+
+    .journey-lightbox-caption {
+      margin-top: 0.9rem;
+      font-family: var(--font-script);
+      font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+      line-height: 1.2;
+      color: var(--foreground);
+    }
+
+    .journey-lightbox-date {
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .journey-lightbox-story {
+      margin-top: 0.65rem;
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: var(--muted-strong);
+      max-width: 62ch;
+    }
+
+    /* Pixel Lens Cursor (identical to index.html & devfest.html) */
+    #pixel-lens {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--lens-size);
+      height: var(--lens-size);
+      border-radius: 50%;
+      border: var(--lens-ring-width) solid var(--lens-ring-color);
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0);
+      will-change: transform, width, height, opacity;
+      transition: width 260ms var(--ease-out-expo), height 260ms var(--ease-out-expo), opacity 180ms ease;
+      overflow: hidden;
+      backdrop-filter: grayscale(1) brightness(var(--lens-brightness)) contrast(var(--lens-contrast)) invert(1);
+      -webkit-backdrop-filter: grayscale(1) brightness(var(--lens-brightness)) contrast(var(--lens-contrast)) invert(1);
+    }
+
+    #pixel-lens::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(to right, rgba(0, 0, 0, 0.85) 0 1px, transparent 1px var(--lens-pixel-size)),
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0 1px, transparent 1px var(--lens-pixel-size));
+      pointer-events: none;
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #pixel-lens { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .journey-reveal,
+      .polaroid-card,
+      .polaroid-card::before,
+      .polaroid-card::after,
+      .polaroid-photo,
+      .odoo-arrow-mask-path,
+      .odoo-arrow-head,
+      .odoo-sticker-wrap,
+      .odoo-sticker-shine::after,
+      .journey-lightbox,
+      .journey-lightbox-dialog {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .odoo-sticker-wrap { transform: rotate(7deg) !important; }
+      .odoo-sticker-shine { display: none !important; }
+      .journey-reveal { opacity: 1 !important; }
+      .polaroid-photo { filter: grayscale(0) !important; }
+      .odoo-arrow-mask-path { stroke-dashoffset: 0 !important; }
+      .odoo-arrow-head { opacity: 1 !important; }
+    }
+
+    @media (max-width: 600px) {
+      .df-brand-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="df-topbar">
+    <a class="df-back-btn" href="index.html#experience">&larr; Back to Journey</a>
+    <a class="df-brand" href="index.html#experience" aria-label="Aadish Patel Portfolio">
+      <span class="df-brand-badge">AP</span>
+      <span class="df-brand-text">Aadish Patel</span>
+    </a>
+  </header>
+
+  <main class="df-main">
+    <p class="df-eyebrow"><span class="df-eyebrow-dot" aria-hidden="true"></span><span>24 October 2026</span></p>
+    <h1 class="df-title">Odoo Experience 2026 · Gandhinagar</h1>
+    <p class="df-subtitle">I attended the Odoo Experience 2026 Workshop in Gandhinagar and got a closer look at Odoo, an open-source suite of business apps.</p>
+
+    <div class="odoo-trail" id="odoo-trail" aria-label="Odoo Experience 2026 photo trail"></div>
+
+    <div class="df-footer">
+      <a class="df-back-btn" href="index.html#experience">&larr; Back to Journey</a>
+      <span style="font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);">Odoo Experience 2026 &middot; Gandhinagar</span>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="journey-lightbox"
+    id="journey-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="journey-lightbox-caption"
+    aria-hidden="true"
+  >
+    <div class="journey-lightbox-dialog">
+      <button type="button" class="journey-lightbox-close" id="journey-lightbox-close" aria-label="Close photo view">&times;</button>
+      <div class="journey-lightbox-frame">
+        <img class="journey-lightbox-img" id="journey-lightbox-img" src="" alt="" />
+      </div>
+      <h2 class="journey-lightbox-caption" id="journey-lightbox-caption"></h2>
+      <p class="journey-lightbox-date" id="journey-lightbox-date"></p>
+      <p class="journey-lightbox-story" id="journey-lightbox-story"></p>
+    </div>
+  </div>
+
+  <!-- Pixel Lens Cursor -->
+  <div id="pixel-lens" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const EVENT_DATE = "24 October 2026";
+
+      const ODOO_ITEMS = [
+        {
+          image: "assets/journey/odoo.png",
+          caption: "Odoo Experience 2026 · Gandhinagar",
+          date: EVENT_DATE,
+          story: "I attended the Odoo Experience 2026 Workshop in Gandhinagar and got a closer look at Odoo, an open-source suite of business apps.",
+          tilt: -2.4,
+          align: "left",
+          wide: true,
+          alwaysColor: true,
+          sticker: "assets/journey/odoo_id.png",
+        },
+        {
+          image: "assets/journey/tech_burner.png",
+          caption: "Tech Burner on stage",
+          date: EVENT_DATE,
+          story: "A highlight of the day was seeing Shlok Srivastava, better known as Tech Burner, live on stage.",
+          tilt: 2.3,
+          align: "right",
+        },
+        {
+          image: "assets/journey/Web.png",
+          caption: "Mastering website development",
+          date: EVENT_DATE,
+          story: "A session by Mohammad Shekha, R&D Team Leader, on controllers and how they serve website content.",
+          tilt: -2.1,
+          align: "left",
+          wide: true,
+        },
+        {
+          image: "assets/journey/robo.png",
+          caption: "Meeting a humanoid robot",
+          date: EVENT_DATE,
+          story: "An unexpected highlight: a small humanoid robot walking around the venue among the attendees.",
+          tilt: 2.2,
+          align: "right",
+        },
+      ];
+
+      const trail = document.getElementById("odoo-trail");
+      const lightbox = document.getElementById("journey-lightbox");
+      const lbImg = document.getElementById("journey-lightbox-img");
+      const lbCaption = document.getElementById("journey-lightbox-caption");
+      const lbDate = document.getElementById("journey-lightbox-date");
+      const lbStory = document.getElementById("journey-lightbox-story");
+      const lbClose = document.getElementById("journey-lightbox-close");
+
+      let lastTrigger = null;
+      const cards = [];
+      const connectors = [];
+
+      function openLightbox(item, triggerEl) {
+        lastTrigger = triggerEl || null;
+        lbImg.src = item.image;
+        lbImg.alt = item.caption;
+        lbCaption.textContent = item.caption;
+        lbDate.textContent = item.date;
+        lbStory.textContent = item.story;
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => lbClose.focus(), 60);
+      }
+
+      function closeLightbox() {
+        if (!lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      function createArrowSvg(variant, index) {
+        const wrap = document.createElement("div");
+        wrap.className = "odoo-connector";
+        wrap.setAttribute("aria-hidden", "true");
+
+        const dm = "od-mask-d-" + index;
+        const mm = "od-mask-m-" + index;
+
+        let dp = "";
+        let dh = "";
+        if (variant === "lr-loop-1") {
+          dp = "M 30 22 C 130 12, 185 88, 255 82 C 305 78, 300 32, 268 42 C 242 50, 268 106, 365 92 C 445 80, 505 76, 598 130";
+          dh = "M 598 130 L 580 129 L 591 114 Z";
+        } else if (variant === "rl-loop") {
+          dp = "M 605 22 C 495 16, 420 96, 345 88 C 292 82, 294 34, 326 44 C 352 52, 326 112, 225 96 C 145 84, 86 80, 32 132";
+          dh = "M 32 132 L 50 130 L 38 116 Z";
+        } else {
+          dp = "M 30 20 C 125 65, 220 18, 285 52 C 330 76, 315 112, 290 96 C 268 82, 308 42, 410 66 C 500 88, 550 96, 598 132";
+          dh = "M 598 132 L 580 131 L 591 115 Z";
+        }
+
+        const mp =
+          index % 2 === 0
+            ? "M 46 6 C 72 24, 68 48, 44 44 C 24 40, 26 24, 44 28 C 66 32, 62 62, 46 80"
+            : "M 46 6 C 20 24, 24 48, 48 44 C 68 40, 66 24, 48 28 C 26 32, 30 62, 46 80";
+        const mh = "M 46 84 L 37 69 L 55 69 Z";
+
+        wrap.innerHTML =
+          '<svg class="odoo-arrow-desktop" viewBox="0 0 640 150" fill="none">' +
+            '<defs><mask id="' + dm + '"><path class="odoo-arrow-mask-path" pathLength="100" d="' + dp + '"/></mask></defs>' +
+            '<path d="' + dp + '" stroke="#f3f1ea" stroke-width="2.6" stroke-dasharray="8 8" stroke-linecap="round" fill="none" mask="url(#' + dm + ')"/>' +
+            '<path class="odoo-arrow-head" d="' + dh + '"/>' +
+          '</svg>' +
+          '<svg class="odoo-arrow-mobile" viewBox="0 0 92 92" fill="none">' +
+            '<defs><mask id="' + mm + '"><path class="odoo-arrow-mask-path" pathLength="100" d="' + mp + '"/></mask></defs>' +
+            '<path d="' + mp + '" stroke="#f3f1ea" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round" fill="none" mask="url(#' + mm + ')"/>' +
+            '<path class="odoo-arrow-head" d="' + mh + '"/>' +
+          '</svg>';
+
+        return wrap;
+      }
+
+      const arrowVariants = ["lr-loop-1", "rl-loop", "lr-loop-2"];
+      ODOO_ITEMS.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "odoo-row odoo-row--" + item.align;
+
+        const node = document.createElement("div");
+        node.className = "odoo-node" + (item.wide ? " odoo-node--wide" : "");
+
+        const reveal = document.createElement("div");
+        reveal.className = "journey-reveal";
+        reveal.style.setProperty("--journey-delay", idx * 70 + "ms");
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "polaroid-card";
+        card.setAttribute("data-journey-card", String(idx));
+        card.style.setProperty("--card-tilt", item.tilt + "deg");
+        card.setAttribute("aria-label", "Open " + item.caption);
+
+        const photoWrap = document.createElement("div");
+        photoWrap.className = "polaroid-photo-wrap";
+
+        const img = document.createElement("img");
+        img.className = "polaroid-photo" + (item.alwaysColor ? " polaroid-photo--color" : "");
+        img.src = item.image;
+        img.alt = item.caption;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        photoWrap.appendChild(img);
+
+        const captionRow = document.createElement("div");
+        captionRow.className = "polaroid-caption";
+
+        const captionText = document.createElement("span");
+        captionText.className = "polaroid-caption-text";
+        captionText.textContent = item.caption;
+
+        const captionIndex = document.createElement("span");
+        captionIndex.className = "polaroid-caption-index";
+        captionIndex.textContent = String(idx + 1).padStart(2, "0");
+
+        captionRow.appendChild(captionText);
+        captionRow.appendChild(captionIndex);
+
+        card.appendChild(photoWrap);
+        card.appendChild(captionRow);
+        reveal.appendChild(card);
+        node.appendChild(reveal);
+
+        if (item.sticker) {
+          const stickerWrap = document.createElement("div");
+          stickerWrap.className = "odoo-sticker-wrap";
+
+          const sticker = document.createElement("img");
+          sticker.className = "odoo-sticker";
+          sticker.src = item.sticker;
+          sticker.alt = "Odoo Experience 2026 Academic Visitor lanyard pass sticker";
+          sticker.loading = "eager";
+          sticker.decoding = "sync";
+
+          const shine = document.createElement("div");
+          shine.className = "odoo-sticker-shine";
+          shine.setAttribute("aria-hidden", "true");
+
+          stickerWrap.appendChild(sticker);
+          stickerWrap.appendChild(shine);
+          node.appendChild(stickerWrap);
+        }
+
+        row.appendChild(node);
+        trail.appendChild(row);
+        cards.push(card);
+
+        if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.setProperty("--rx", (-py * 7).toFixed(2) + "deg");
+            card.style.setProperty("--ry", (px * 8).toFixed(2) + "deg");
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+          });
+        }
+
+        card.addEventListener("click", () => openLightbox(item, card));
+
+        if (idx < ODOO_ITEMS.length - 1) {
+          const conn = createArrowSvg(arrowVariants[idx % arrowVariants.length], idx);
+          trail.appendChild(conn);
+          connectors.push(conn);
+        }
+      });
+
+      const reveals = Array.from(document.querySelectorAll(".journey-reveal"));
+      if (reducedMotion) {
+        reveals.forEach((el) => el.classList.add("in-view"));
+        cards.forEach((c) => c.classList.add("is-centered"));
+        connectors.forEach((c) => c.classList.add("is-drawn"));
+      } else {
+        const revObs = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("in-view");
+              obs.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach((el) => revObs.observe(el));
+
+        const arrObs = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-drawn");
+              obs.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.25 }
+        );
+        connectors.forEach((c) => arrObs.observe(c));
+
+        let ticking = false;
+        function updateColor() {
+          ticking = false;
+          const centerY = (window.innerHeight || 800) * 0.5;
+          cards.forEach((c) => {
+            const r = c.getBoundingClientRect();
+            const d = Math.abs(r.top + r.height * 0.5 - centerY);
+            c.classList.toggle("is-centered", d < (window.innerHeight || 800) * 0.36);
+          });
+        }
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateColor);
+          }
+        }
+        updateColor();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+      }
+
+      // Custom Pixel Lens Cursor
+      (function initPixelLens() {
+        const lens = document.getElementById("pixel-lens");
+        if (!lens || reducedMotion || window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+
+        const BASE_SIZE = 52;
+        const HOVER_SIZE = 78;
+        const LERP = 0.16;
+        let tx = window.innerWidth / 2;
+        let ty = window.innerHeight / 2;
+        let cx = tx;
+        let cy = ty;
+        let ts = 0;
+        let cs = 0;
+        let moved = false;
+
+        document.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          tx = e.clientX;
+          ty = e.clientY;
+          if (!moved) {
+            cx = tx;
+            cy = ty;
+            moved = true;
+          }
+          const interactive = e.target.closest("a, button, [data-journey-card]");
+          lens.style.width = (interactive ? HOVER_SIZE : BASE_SIZE) + "px";
+          lens.style.height = (interactive ? HOVER_SIZE : BASE_SIZE) + "px";
+          ts = e.target.closest(".df-topbar") ? 0 : 1;
+        });
+
+        document.addEventListener("pointerleave", () => { ts = 0; });
+
+        function tick() {
+          cx += (tx - cx) * LERP;
+          cy += (ty - cy) * LERP;
+          cs += (ts - cs) * 0.18;
+          lens.style.opacity = cs > 0.02 ? "1" : "0";
+          lens.style.transform =
+            "translate3d(" + cx.toFixed(1) + "px, " + cy.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + cs.toFixed(3) + ")";
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
+    })();
+  </script>
+</body>
+</html>
